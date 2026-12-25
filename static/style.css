@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+:root{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#192e32;background:#f2f5f4;--green:#006854;--line:#dce5e2}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+h1,h2{letter-spacing:-.04em;font-weight:650}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:17px}
+small,#identity,#meta,#range,#count,#delay,#connection,#extra{font-size:13px;color:#617674}
+header,.row,nav,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#102e30;padding:16px 4%;color:white;gap:22px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.7px}
+.brand b{background:#9bf4bc;color:#133735;font-size:23px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px 3px;font-style:italic}
+nav{gap:4px;flex:1}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9d6;border-radius:9px;padding:9px 13px;max-width:100%}
+button{cursor:pointer;font-weight:550;transition:background .15s}
+button:hover,button.pressed{background:#def5e9;border-color:#6bab99}
+button:disabled{opacity:.45;cursor:default}
+header button{background:transparent;border-color:transparent;color:#c0d3ce;font-size:14px}
+header button:hover,nav .active{color:white;background:#2e4c4e;border-color:#426264}
+#identity{color:#c0d3ce}
+.primary{background:var(--green);border-color:var(--green);color:#fff}
+.primary:hover{background:#005343}
+.danger,.danger:hover{background:#c53532;color:white;border-color:#c53532;margin-left:auto}
+main{max-width:1420px;margin:auto;padding:25px 4% 64px}
+.row>*:first-child{margin-right:auto}
+#fleet{display:grid;grid-template-columns:minmax(245px,27%) 1fr;gap:22px;margin-top:22px}
+#count{padding:0 0 12px}
+#list,#detail,#content,form:not(.row){display:grid;gap:14px;min-width:0}
+#list button{text-align:left;border:1px solid var(--line);padding:18px;display:grid;gap:12px;overflow-wrap:anywhere}
+#list .active{border:2px solid var(--green);padding:17px;background:#ecfaf3}
+.panel,dialog,.table{padding:21px;background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 4px #0e3b3510}
+.hero{background:linear-gradient(110deg,#123738,#1d4948);color:white}
+.hero #extra,.hero #meta,.hero small{color:#b4d3ca}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 15px}
+#metrics div{border-left:1px solid #ffffff30;padding-left:14px}
+#metrics b{display:block;font-size:26px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.good,.bad,.muted,.warn{display:inline-block;padding:4px 9px;font-size:12px;font-weight:600;border-radius:8px}
+.good{background:#ccf6dd;color:#00674c}.bad{background:#ffe3df;color:#aa231f}.muted{background:#e7edec;color:#526461}.warn{background:#fff0be;color:#8a5000}
+#alerts span{margin:10px 6px 0 0}
+#buttons,#pad,#filters,#table,#content{margin-top:16px}
+.keys{display:grid;grid-template-columns:repeat(3,58px);gap:4px;touch-action:none}
+.keys button{padding:8px;user-select:none}
+.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}
+canvas{display:block;width:100%;height:150px;margin-top:14px}
+#range{display:flex;justify-content:space-between}
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at top left,#245451,#0e272a 75%)}
+#sign{width:min(400px,94vw);padding:34px;gap:22px}
+label{display:grid;gap:5px;font-size:14px;color:#425955}
+label:has([type=checkbox]){display:inline-flex;align-items:center;margin-right:10px}
+dialog{width:min(620px,94vw);color:inherit}
+dialog::backdrop{background:#0a282a80}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142b2c;color:white;padding:14px 24px;z-index:20;border-radius:12px}
+#filters{align-items:flex-end}
+.table{overflow:auto;padding:0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+td,th{padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:#4c6663;background:#e5eeea;font-size:13px}
+td:last-child{white-space:normal;min-width:130px;overflow-wrap:anywhere}
+code,pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f1;display:block;padding:12px;border-radius:8px}
+@media(max-width:820px){#fleet{display:block}#list{display:flex;overflow:auto;margin-bottom:12px}#list button{min-width:210px}#metrics{grid-template-columns:1fr 1fr}header{gap:10px}nav{order:4;flex-basis:100%}header button{padding:6px}.panel{padding:16px}#pad{gap:8px}h1{font-size:25px}}

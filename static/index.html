@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolloTeam · Парк роботов</title>
+<link rel="stylesheet" href="/static/style.css">
+<body>
+<div id="toast" hidden role="alert"></div>
+<section id="login">
+<form id="sign" class="panel">
+<div class="brand"><b>F</b> FolloTeam</div>
+<h1>Управление парком</h1>
+<label>Логин<input name="login" autocomplete="username" required autofocus></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Войти</button>
+</form>
+</section>
+<div id="app" hidden>
+<header><div class="brand"><b>F</b> FolloTeam</div><nav></nav><div id="identity"></div><button id="logout">Выйти</button></header>
+<main>
+<div class="row"><h1 id="title"></h1><span id="connection"></span><div id="tools"></div></div>
+<section id="fleet">
+<aside><div id="count"></div><div id="list"></div></aside>
+<div id="detail">
+<div class="panel hero">
+<div class="row"><div><small id="meta"></small><h2 id="name"></h2></div><div id="badges"></div></div>
+<div id="metrics"></div><div id="extra"></div><div id="alerts"></div>
+</div>
+<div class="panel" id="remote">
+<div class="row"><h3>Пульт</h3><span id="owner"></span><span id="delay"></span></div>
+<div id="buttons" class="row"></div>
+<div class="row" id="pad">
+<div class="keys"><button data-key="KeyW">W ↑</button><button data-key="KeyA">A ←</button><button data-key="KeyS">S ↓</button><button data-key="KeyD">D →</button></div>
+<button id="stop">Стоп · Пробел</button>
+<select id="mode"><option value="">Режим</option><option value="manual">Ручной</option><option value="idle">Ожидание</option></select>
+</div>
+</div>
+<div class="panel row" id="simulation"><h3>Симулятор</h3><select id="scenario"></select><button id="attach">Подключить по ключу</button></div>
+<div class="panel"><div class="row"><h3>Телеметрия</h3><select id="metric"><option value="motor_temp">Мотор, °C</option><option value="battery_temp">Батарея, °C</option><option value="charge">Заряд, %</option><option value="speed">Скорость, м/с</option><option value="voltage">Напряжение, В</option></select><select id="period"><option value="60">Минута</option><option value="3600">Час</option><option value="86400">Сутки</option><option value="604800">Неделя</option><option value="2592000">30 дней</option></select></div>
+<canvas id="chart"></canvas><div id="range"></div></div>
+</div></section>
+<section id="records" hidden><form id="filters" class="panel row"></form><div id="table"></div></section>
+</main></div>
+<dialog><div class="row"><h2 id="caption"></h2><button id="close">Закрыть</button></div><div id="content"></div></dialog>
+<script src="/static/app.js"></script>
+</body></html>
