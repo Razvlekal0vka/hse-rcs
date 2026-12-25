@@ -8,3 +8,9 @@ __pycache__/
 .coverage
 *.db
 .DS_Store
+
+*.pem
+tls.cnf
+.initial-password
+*.db-*
+dist/

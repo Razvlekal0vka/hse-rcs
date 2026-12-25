@@ -1,0 +1,10 @@
+*
+!main.py
+!simulator.py
+!run.sh
+!requirements.txt
+!LICENSE-RCS
+!fleet/
+!static/
+!tests/
+**/__pycache__/

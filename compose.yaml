@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fleet
+      POSTGRES_DB: fleet
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run ./demo.sh first}
+    volumes:
+      - fleetdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U fleet -d fleet"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://fleet:${DB_PASSWORD}@db/fleet
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run ./demo.sh first}
+      DEMO: ${DEMO:-1}
+    ports:
+      - "127.0.0.1:8443:8443"
+volumes:
+  fleetdata:
